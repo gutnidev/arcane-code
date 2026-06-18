@@ -1,19 +1,7 @@
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
 
-import {
-  ArcanaResultPage,
-  getMajorArcanByNumber,
-  isMajorArcanNumber,
-} from '@features/arcana/index.server';
-import type { MajorArcanNumber } from '@features/arcana/index.types';
-
-type ResultPageProps = {
-  searchParams: Promise<{
-    arcana?: string | string[];
-    date?: string | string[];
-  }>;
-};
+import { ResultPageClient } from './result-page-client';
 
 export const metadata: Metadata = {
   title: 'Твій Аркан знайдено — Код Аркану',
@@ -28,41 +16,23 @@ export const metadata: Metadata = {
   },
 };
 
-export default function ResultPage({ searchParams }: ResultPageProps) {
+export default function ResultPage() {
   return (
-    <Suspense fallback={<ArcanaResultPage arcan={null} />}>
-      <ResultPageContent searchParams={searchParams} />
+    <Suspense fallback={<ResultPageFallback />}>
+      <ResultPageClient />
     </Suspense>
   );
 }
 
-async function ResultPageContent({ searchParams }: ResultPageProps) {
-  const { arcana, date } = await searchParams;
-  const arcanNumber = parseArcanSearchParam(arcana);
-  const arcan = arcanNumber === null ? null : getMajorArcanByNumber(arcanNumber);
-  const calculationId = parseDateSearchParam(date);
-
-  return <ArcanaResultPage arcan={arcan} calculationId={calculationId} />;
-}
-
-function parseArcanSearchParam(value: string | string[] | undefined): MajorArcanNumber | null {
-  if (typeof value !== 'string' || !/^\d+$/.test(value)) {
-    return null;
-  }
-
-  const arcanNumber = Number(value);
-
-  if (!isMajorArcanNumber(arcanNumber)) {
-    return null;
-  }
-
-  return arcanNumber;
-}
-
-function parseDateSearchParam(value: string | string[] | undefined): string | null {
-  if (typeof value !== 'string' || !/^\d{2}\.\d{2}\.\d{4}$/.test(value)) {
-    return null;
-  }
-
-  return value;
+function ResultPageFallback() {
+  return (
+    <main className="arcana-page-surface flex min-h-svh items-center px-4 py-12 text-foreground sm:px-6 lg:px-8">
+      <section className="arcana-panel-surface arcana-paper-note mx-auto w-full max-w-xl rounded-lg border border-border p-6 text-center">
+        <p className="text-sm font-semibold text-primary">Готуємо результат</p>
+        <p className="mt-3 text-sm leading-6 text-muted-foreground">
+          Звіряємо номер Аркану та дату розрахунку.
+        </p>
+      </section>
+    </main>
+  );
 }

@@ -4,56 +4,8 @@ import Image from 'next/image';
 import { useRef } from 'react';
 
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
-import type { MotionValue } from 'motion/react';
 
 import { ArcanaCalculator } from './arcana-calculator';
-
-type DecorativeArcanaCard = {
-  className: string;
-  fromRotate: number;
-  fromY: number;
-  src: string;
-  toRotate: number;
-  toY: number;
-};
-
-const decorativeArcanaCards: readonly DecorativeArcanaCard[] = [
-  {
-    src: '/images/arcan/17-star.jpg',
-    className: 'left-[-3.2rem] top-[7rem] w-24 sm:left-[4%] sm:top-[5rem] sm:w-32 lg:w-40',
-    fromY: 52,
-    toY: -18,
-    fromRotate: -24,
-    toRotate: -11,
-  },
-  {
-    src: '/images/arcan/18-moon.jpg',
-    className:
-      'right-[-3.5rem] top-[4.5rem] w-28 sm:right-[7%] sm:top-[5.5rem] sm:w-36 lg:right-[9%] lg:w-44',
-    fromY: 38,
-    toY: -22,
-    fromRotate: 22,
-    toRotate: 9,
-  },
-  {
-    src: '/images/arcan/21-world.jpg',
-    className:
-      'bottom-[2.8rem] left-[3%] hidden w-28 sm:block sm:w-36 lg:bottom-[5rem] lg:left-[12%] lg:w-44',
-    fromY: 34,
-    toY: -14,
-    fromRotate: 15,
-    toRotate: 6,
-  },
-  {
-    src: '/images/arcan/01-mah.jpg',
-    className:
-      'bottom-[3rem] right-[2%] hidden w-28 md:block lg:bottom-[4.5rem] lg:right-[14%] lg:w-40',
-    fromY: 46,
-    toY: -16,
-    fromRotate: -8,
-    toRotate: -17,
-  },
-];
 
 export function ArcanaCalculatorSection() {
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -62,118 +14,57 @@ export function ArcanaCalculatorSection() {
     target: sectionRef,
     offset: ['start end', 'end start'],
   });
-  const contentY = useTransform(
-    scrollYProgress,
-    [0, 0.35, 1],
-    reduceMotion ? [0, 0, 0] : [28, 0, -8],
-  );
-  const contentOpacity = useTransform(scrollYProgress, [0, 0.18, 1], [0.74, 1, 1]);
-  const burstScale = useTransform(
-    scrollYProgress,
-    [0, 0.5, 1],
-    reduceMotion ? [1, 1, 1] : [0.82, 1, 1.08],
-  );
+  const noteY = useTransform(scrollYProgress, [0, 0.45, 1], reduceMotion ? [0, 0, 0] : [18, 0, -8]);
+  const cardY = useTransform(scrollYProgress, [0, 1], reduceMotion ? [0, 0] : [18, -18]);
 
   return (
     <section
       id="calculator"
       ref={sectionRef}
-      className="arcana-section-surface relative isolate flex min-h-svh items-center overflow-hidden border-b border-border px-4 py-12 sm:px-6 lg:px-8"
+      className="arcana-section-surface relative isolate overflow-hidden border-b border-border px-4 py-12 sm:px-6 sm:py-14 lg:px-8 lg:py-16"
     >
+      <div aria-hidden="true" className="arcana-desk-edge absolute inset-x-0 bottom-0 -z-20 h-28" />
       <motion.div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-44 top-8 -z-20 size-72 opacity-20 sm:size-96 lg:right-[calc(50%-44rem)]"
-        style={{ scale: burstScale }}
+        className="pointer-events-none absolute right-[-2.4rem] top-8 hidden aspect-[620/1080] w-28 rotate-[10deg] overflow-hidden rounded-lg border border-border bg-card p-1.5 opacity-35 shadow-[0_18px_38px_rgba(32,24,20,0.22)] sm:block lg:right-[calc(50%-38rem)] lg:w-36"
+        style={{ y: cardY }}
       >
         <Image
-          src="/svg/effects/gold-radial-burst.svg"
+          src="/images/arcan/01-mah.jpg"
           alt=""
-          width={900}
-          height={900}
-          className="size-full"
+          width={620}
+          height={1080}
+          aria-hidden="true"
+          sizes="9rem"
+          className="size-full rounded-md object-cover"
         />
       </motion.div>
 
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
-      >
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_48%,transparent_0,transparent_14rem,var(--background)_68%)] opacity-75" />
-        {decorativeArcanaCards.map((card, index) => (
-          <AnimatedArcanaCard
-            key={card.src}
-            card={card}
-            index={index}
-            reduceMotion={reduceMotion}
-            scrollYProgress={scrollYProgress}
-          />
-        ))}
-      </div>
-
       <motion.div
-        className="mx-auto grid w-full max-w-6xl gap-7 lg:grid-cols-[0.9fr_1.1fr] lg:items-center"
-        style={{ opacity: contentOpacity, y: contentY }}
+        className="mx-auto grid w-full max-w-6xl gap-7 lg:grid-cols-[0.8fr_1.1fr] lg:items-center"
+        style={{ y: noteY }}
       >
-        <div className="max-w-xl space-y-4">
+        <div className="arcana-paper-note rounded-lg border border-border bg-card p-5 sm:p-6">
           <p className="text-sm font-semibold text-primary">Калькулятор</p>
-          <h2 className="text-3xl font-semibold leading-tight text-foreground sm:text-4xl">
-            Введи дату народження
+          <h2 className="mt-3 text-3xl font-semibold leading-tight text-foreground sm:text-4xl">
+            Збери дату як особистий код
           </h2>
-          <p className="text-base leading-7 text-muted-foreground">
-            Введи дату у форматі ДД.ММ.РРРР. Ми складемо всі цифри, зведемо число до діапазону
-            Старших Арканів і покажемо прозору формулу розрахунку.
+          <p className="mt-3 text-base leading-7 text-muted-foreground">
+            День, місяць і рік стають трьома картками на столі. Ми складемо цифри, зведемо число до
+            діапазону Старших Арканів і покажемо прозору формулу.
           </p>
+          <div className="mt-5 grid gap-2 text-sm text-muted-foreground">
+            <p className="rounded-md border border-border bg-background/55 px-3 py-2">
+              Приклад: <span className="font-mono font-semibold text-foreground">29.07.1996</span>
+            </p>
+            <p className="rounded-md border border-border bg-background/55 px-3 py-2">
+              Після розрахунку відкриється короткий результат і повний розбір за 210 грн.
+            </p>
+          </div>
         </div>
 
         <ArcanaCalculator />
       </motion.div>
     </section>
-  );
-}
-
-function AnimatedArcanaCard({
-  card,
-  index,
-  reduceMotion,
-  scrollYProgress,
-}: {
-  card: DecorativeArcanaCard;
-  index: number;
-  reduceMotion: boolean | null;
-  scrollYProgress: MotionValue<number>;
-}) {
-  const y = useTransform(
-    scrollYProgress,
-    [0, 0.5, 1],
-    reduceMotion ? [0, 0, 0] : [card.fromY, 0, card.toY],
-  );
-  const rotate = useTransform(
-    scrollYProgress,
-    [0, 0.55, 1],
-    reduceMotion
-      ? [card.toRotate, card.toRotate, card.toRotate]
-      : [card.fromRotate, card.toRotate, card.toRotate],
-  );
-  const opacity = useTransform(scrollYProgress, [0, 0.22, 0.86, 1], [0.1, 0.34, 0.34, 0.18]);
-  const scale = useTransform(
-    scrollYProgress,
-    [0, 0.5, 1],
-    reduceMotion ? [1, 1, 1] : [0.94 + index * 0.01, 1, 1.02],
-  );
-
-  return (
-    <motion.div
-      className={`absolute aspect-[620/1080] overflow-hidden rounded-lg border border-primary/30 shadow-[0_24px_70px_rgba(0,0,0,0.44)] ${card.className}`}
-      style={{ opacity, rotate, scale, y }}
-    >
-      <Image
-        src={card.src}
-        alt=""
-        width={620}
-        height={1080}
-        sizes="(min-width: 1024px) 176px, (min-width: 640px) 144px, 112px"
-        className="size-full object-cover"
-      />
-    </motion.div>
   );
 }

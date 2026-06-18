@@ -1,13 +1,7 @@
 'use client';
 
-import {
-  AlertCircle,
-  ArrowRight,
-  CalendarDays,
-  LoaderCircle,
-  RotateCcw,
-  Sparkles,
-} from 'lucide-react';
+import { AlertCircle, ArrowRight, LoaderCircle, PenLine, RotateCcw } from 'lucide-react';
+import type { ClipboardEvent, KeyboardEvent } from 'react';
 import { useEffect, useId, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 
@@ -22,22 +16,45 @@ import type {
   StoredMajorArcanCalculation,
 } from '../shared/model/common/major-arcan.types';
 
+type DateSegment = 'day' | 'month' | 'year';
+type DateSegments = Record<DateSegment, string>;
+
 const exampleDate = '29.07.1996';
-const loadingStateText = 'Відкриваємо символічний код...';
+const loadingStateText = 'Пишемо формулу на аркуші...';
 const calculationDelayMs = 650;
 const resultRedirectDelayMs = 0;
-const minYear = 1;
+const emptySegments: DateSegments = {
+  day: '',
+  month: '',
+  year: '',
+};
+
+const segmentMeta: Array<{
+  id: DateSegment;
+  label: string;
+  maxLength: number;
+  maxValue?: number;
+  minValue?: number;
+  placeholder: string;
+}> = [
+  { id: 'day', label: 'День', maxLength: 2, minValue: 1, maxValue: 31, placeholder: '29' },
+  { id: 'month', label: 'Місяць', maxLength: 2, minValue: 1, maxValue: 12, placeholder: '07' },
+  { id: 'year', label: 'Рік', maxLength: 4, placeholder: '1996' },
+];
 
 export function ArcanaCalculator() {
   const router = useRouter();
-  const inputId = useId();
   const helperId = useId();
   const errorId = useId();
   const resultId = useId();
   const statusId = useId();
   const loadingTimeoutRef = useRef<number | null>(null);
   const redirectTimeoutRef = useRef<number | null>(null);
-  const [birthDate, setBirthDate] = useState('');
+  const dayInputRef = useRef<HTMLInputElement | null>(null);
+  const monthInputRef = useRef<HTMLInputElement | null>(null);
+  const yearInputRef = useRef<HTMLInputElement | null>(null);
+  const [segments, setSegments] = useState<DateSegments>(emptySegments);
+  const [submittedDate, setSubmittedDate] = useState('');
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [lastCalculation, setLastCalculation] = useState<StoredMajorArcanCalculation | null>(null);
@@ -62,20 +79,14 @@ export function ArcanaCalculator() {
     startCalculation();
   }
 
-  function handleBirthDateKeyDown(event: { key: string; preventDefault: () => void }) {
-    if (event.key !== 'Enter') {
-      return;
-    }
-
-    event.preventDefault();
-    startCalculation();
-  }
-
   function startCalculation() {
     if (isLoading) {
       return;
     }
 
+    const birthDate = composeBirthDate(segments);
+
+    setSubmittedDate(birthDate);
     setIsLoading(true);
     setErrorMessage(null);
 
@@ -86,6 +97,7 @@ export function ArcanaCalculator() {
 
       if (!result.ok) {
         setErrorMessage(result.message);
+        focusFirstIncompleteSegment();
         return;
       }
 
@@ -99,12 +111,48 @@ export function ArcanaCalculator() {
     }, calculationDelayMs);
   }
 
-  function handleBirthDateChange(value: string) {
-    setBirthDate(formatBirthDateInput(value));
+  function handleSegmentChange(segment: DateSegment, value: string) {
+    const meta = segmentMeta.find((item) => item.id === segment);
+    const nextValue = value.replace(/\D/g, '').slice(0, meta?.maxLength ?? 4);
+
+    if (meta && !isAllowedSegmentValue(nextValue, meta)) {
+      return;
+    }
+
+    setSegments((currentSegments) => ({
+      ...currentSegments,
+      [segment]: nextValue,
+    }));
 
     if (errorMessage) {
       setErrorMessage(null);
     }
+  }
+
+  function handleSegmentKeyDown(event: KeyboardEvent<HTMLInputElement>, segment: DateSegment) {
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      startCalculation();
+      return;
+    }
+
+    if (event.key === 'Backspace' && event.currentTarget.value === '') {
+      focusPreviousSegment(segment);
+    }
+  }
+
+  function handleSegmentPaste(event: ClipboardEvent<HTMLInputElement>) {
+    const pastedValue = event.clipboardData.getData('text');
+    const parsedSegments = parsePastedDate(pastedValue);
+
+    if (!parsedSegments) {
+      return;
+    }
+
+    event.preventDefault();
+    setSegments(parsedSegments);
+    setErrorMessage(null);
+    yearInputRef.current?.focus();
   }
 
   function goToLastResult() {
@@ -116,7 +164,8 @@ export function ArcanaCalculator() {
   }
 
   function startNewCalculation() {
-    setBirthDate('');
+    setSegments(emptySegments);
+    setSubmittedDate('');
     setErrorMessage(null);
     setLastCalculation(null);
 
@@ -126,18 +175,44 @@ export function ArcanaCalculator() {
     } catch {
       // Storage is optional for the saved-result flow.
     }
+
+    window.requestAnimationFrame(() => dayInputRef.current?.focus());
+  }
+
+  function focusFirstIncompleteSegment() {
+    if (segments.day.length < 2) {
+      dayInputRef.current?.focus();
+      return;
+    }
+
+    if (segments.month.length < 2) {
+      monthInputRef.current?.focus();
+      return;
+    }
+
+    if (segments.year.length < 4) {
+      yearInputRef.current?.focus();
+    }
+  }
+
+  function focusPreviousSegment(segment: DateSegment) {
+    if (segment === 'month') {
+      dayInputRef.current?.focus();
+    }
+
+    if (segment === 'year') {
+      monthInputRef.current?.focus();
+    }
   }
 
   const describedBy = [helperId, errorMessage ? errorId : null].filter(Boolean).join(' ');
   const lastArcan = lastCalculation ? getMajorArcanByNumber(lastCalculation.arcanNumber) : null;
+  const composedDate = composeBirthDate(segments);
+  const formulaPreviewDate = submittedDate || composedDate || exampleDate;
+  const formulaDigits = formulaPreviewDate.replace(/\D/g, '').split('').filter(Boolean);
 
   return (
-    <div className="arcana-panel-surface relative overflow-hidden rounded-lg border border-border p-5 shadow-[0_18px_50px_rgba(0,0,0,0.28)] sm:p-6">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-16 -top-20 size-44 rounded-full bg-primary/15 blur-3xl"
-      />
-
+    <div className="arcana-panel-surface arcana-paper-note relative rounded-lg border border-border p-5 sm:p-6">
       {!lastCalculation ? (
         <form
           className="relative space-y-5"
@@ -147,52 +222,81 @@ export function ArcanaCalculator() {
         >
           <div className="flex items-start gap-3">
             <span className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-primary/35 bg-primary/10 text-primary">
-              <Sparkles aria-hidden="true" className="size-4" />
+              <PenLine aria-hidden="true" className="size-4" />
             </span>
             <div className="space-y-1">
               <p className="text-sm font-semibold text-primary">Символічний ключ</p>
               <p className="text-sm leading-6 text-muted-foreground">
-                Один ввід, коротка пауза і прозорий розрахунок твого Старшого Аркану.
+                Заповни три картки. Вони складуться у формат {exampleDate}.
               </p>
             </div>
           </div>
 
-          <div className="space-y-2">
-            <label htmlFor={inputId} className="block text-sm font-medium text-card-foreground">
-              Дата народження
-            </label>
-            <div className="group relative">
-              <CalendarDays
-                aria-hidden="true"
-                className="pointer-events-none absolute left-3 top-1/2 size-5 -translate-y-1/2 text-primary/80"
-              />
-              <input
-                id={inputId}
-                type="text"
-                value={birthDate}
-                onChange={(event) => handleBirthDateChange(event.target.value)}
-                onKeyDown={handleBirthDateKeyDown}
-                inputMode="numeric"
-                pattern="[0-9.]*"
-                maxLength={10}
-                placeholder="ДД.ММ.РРРР"
-                autoComplete="bday"
-                disabled={isLoading}
-                aria-invalid={Boolean(errorMessage)}
-                aria-errormessage={errorMessage ? errorId : undefined}
-                aria-describedby={describedBy}
-                className="min-h-14 w-full rounded-lg border border-input bg-background/82 px-11 text-base font-medium tracking-[0.08em] text-foreground outline-none transition placeholder:font-normal placeholder:tracking-normal placeholder:text-muted-foreground/70 disabled:cursor-wait disabled:opacity-75 focus-visible:border-ring focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-              />
+          <fieldset className="space-y-3" aria-describedby={describedBy}>
+            <legend className="text-sm font-medium text-card-foreground">Дата народження</legend>
+            <div className="grid grid-cols-3 gap-2 sm:gap-3">
+              {segmentMeta.map((segment) => (
+                <label
+                  key={segment.id}
+                  className="group grid gap-2 rounded-lg border border-border bg-card/78 p-3 shadow-[0_10px_24px_rgba(32,24,20,0.08)] transition focus-within:-translate-y-0.5 focus-within:border-ring focus-within:shadow-[0_14px_28px_rgba(32,24,20,0.14)]"
+                >
+                  <span className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+                    {segment.label}
+                  </span>
+                  <input
+                    ref={
+                      segment.id === 'day'
+                        ? dayInputRef
+                        : segment.id === 'month'
+                          ? monthInputRef
+                          : yearInputRef
+                    }
+                    type="text"
+                    value={segments[segment.id]}
+                    onChange={(event) => handleSegmentChange(segment.id, event.target.value)}
+                    onKeyDown={(event) => handleSegmentKeyDown(event, segment.id)}
+                    onPaste={handleSegmentPaste}
+                    inputMode="numeric"
+                    pattern="[0-9]*"
+                    maxLength={segment.maxLength}
+                    placeholder={segment.placeholder}
+                    autoComplete={
+                      segment.id === 'day'
+                        ? 'bday-day'
+                        : segment.id === 'month'
+                          ? 'bday-month'
+                          : 'bday-year'
+                    }
+                    disabled={isLoading}
+                    aria-invalid={Boolean(errorMessage)}
+                    aria-errormessage={errorMessage ? errorId : undefined}
+                    className="min-h-14 w-full rounded-md border border-input bg-background/72 px-2 text-center text-2xl font-semibold tracking-[0.06em] text-foreground outline-none transition placeholder:text-muted-foreground/42 disabled:cursor-wait disabled:opacity-75 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:text-3xl"
+                  />
+                </label>
+              ))}
             </div>
             <p id={helperId} className="sr-only">
-              Формат дати: ДД.ММ.РРРР. Наприклад: {exampleDate}.
+              Формат дати: день, місяць, рік. Наприклад: {exampleDate}.
+            </p>
+          </fieldset>
+
+          <div className="rounded-lg border border-border bg-background/58 p-4">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+              Аркуш формули
+            </p>
+            <p className="mt-2 break-words font-mono text-sm font-semibold text-foreground sm:text-base">
+              {formulaDigits.length ? formulaDigits.join(' + ') : 'дата очікує на цифри'}
+            </p>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Дата для розрахунку:{' '}
+              <span className="font-mono text-foreground">{composedDate || 'ДД.ММ.РРРР'}</span>
             </p>
           </div>
 
           {errorMessage ? (
             <p
               id={errorId}
-              className="flex gap-2 rounded-lg border border-destructive/45 bg-destructive/15 p-3 text-sm leading-6 text-destructive"
+              className="flex gap-2 rounded-lg border border-destructive/45 bg-destructive/10 p-3 text-sm leading-6 text-destructive"
             >
               <AlertCircle aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
               {errorMessage}
@@ -203,7 +307,7 @@ export function ArcanaCalculator() {
             type="submit"
             disabled={isLoading}
             aria-controls={resultId}
-            className="arcana-primary-glow flex min-h-14 w-full items-center justify-center gap-2 rounded-lg bg-primary px-5 text-sm font-semibold text-primary-foreground transition hover:bg-accent disabled:cursor-wait disabled:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            className="arcana-primary-glow flex min-h-14 w-full items-center justify-center gap-2 rounded-lg bg-primary px-5 text-sm font-semibold text-primary-foreground transition hover:bg-accent hover:text-accent-foreground disabled:cursor-wait disabled:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
             {isLoading ? (
               <>
@@ -232,14 +336,14 @@ export function ArcanaCalculator() {
             <div className="space-y-1">
               <p className="text-sm font-semibold text-primary">Останній розрахунок збережено</p>
               <p className="text-sm leading-6 text-muted-foreground">
-                {lastCalculation.breakdown.input} → {lastArcan.roman} — {lastArcan.title}
+                {lastCalculation.breakdown.input} {'->'} {lastArcan.roman} — {lastArcan.title}
               </p>
             </div>
             <div className="grid gap-2 sm:grid-cols-2">
               <button
                 type="button"
                 onClick={goToLastResult}
-                className="arcana-primary-glow flex min-h-11 items-center justify-center gap-2 rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground transition hover:bg-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                className="arcana-primary-glow flex min-h-11 items-center justify-center gap-2 rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground transition hover:bg-accent hover:text-accent-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               >
                 Перейти до результату
                 <ArrowRight aria-hidden="true" className="size-4" />
@@ -247,7 +351,7 @@ export function ArcanaCalculator() {
               <button
                 type="button"
                 onClick={startNewCalculation}
-                className="flex min-h-11 items-center justify-center gap-2 rounded-lg border border-border px-4 text-sm font-semibold text-foreground transition hover:border-primary/55 hover:bg-secondary/65 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                className="flex min-h-11 items-center justify-center gap-2 rounded-lg border border-border bg-card/70 px-4 text-sm font-semibold text-foreground transition hover:border-primary/55 hover:bg-card focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               >
                 <RotateCcw aria-hidden="true" className="size-4" />
                 Нова калькуляція
@@ -262,6 +366,46 @@ export function ArcanaCalculator() {
       </div>
     </div>
   );
+}
+
+function composeBirthDate(segments: DateSegments): string {
+  if (!segments.day && !segments.month && !segments.year) {
+    return '';
+  }
+
+  return `${segments.day.padStart(2, '0')}.${segments.month.padStart(2, '0')}.${segments.year.padStart(4, '0')}`;
+}
+
+function parsePastedDate(value: string): DateSegments | null {
+  const digits = value.replace(/\D/g, '').slice(0, 8);
+
+  if (digits.length !== 8) {
+    return null;
+  }
+
+  const parsedSegments = {
+    day: digits.slice(0, 2),
+    month: digits.slice(2, 4),
+    year: digits.slice(4, 8),
+  };
+
+  const hasInvalidSegment = segmentMeta.some((meta) => {
+    const segmentValue = parsedSegments[meta.id];
+
+    return !isAllowedSegmentValue(segmentValue, meta);
+  });
+
+  return hasInvalidSegment ? null : parsedSegments;
+}
+
+function isAllowedSegmentValue(value: string, meta: (typeof segmentMeta)[number]): boolean {
+  if (!value || value.length < meta.maxLength || meta.maxValue === undefined) {
+    return true;
+  }
+
+  const numericValue = Number(value);
+
+  return numericValue >= (meta.minValue ?? 0) && numericValue <= meta.maxValue;
 }
 
 function persistLastCalculation(result: MajorArcanCalculationSuccess) {
@@ -336,71 +480,4 @@ function readLastCalculation(): StoredMajorArcanCalculation | null {
   } catch {
     return null;
   }
-}
-
-function formatBirthDateInput(value: string): string {
-  const digits = value.replace(/\D/g, '').slice(0, 8);
-
-  if (digits.length <= 2) {
-    return normalizeDayInput(digits);
-  }
-
-  const day = normalizeCompletedDay(digits.slice(0, 2));
-  const monthDigits = digits.slice(2, 4);
-
-  if (digits.length <= 4) {
-    return `${day}.${normalizeMonthInput(monthDigits)}`;
-  }
-
-  const month = normalizeCompletedMonth(monthDigits);
-  const year = normalizeYearInput(digits.slice(4));
-
-  return `${day}.${month}.${year}`;
-}
-
-function normalizeDayInput(value: string): string {
-  if (value.length < 2) {
-    return Number(value) > 3 ? `0${value}` : value;
-  }
-
-  return normalizeCompletedDay(value);
-}
-
-function normalizeCompletedDay(value: string): string {
-  return clampPaddedNumber(value, 1, 31);
-}
-
-function normalizeMonthInput(value: string): string {
-  if (value.length < 2) {
-    return Number(value) > 1 ? `0${value}` : value;
-  }
-
-  return normalizeCompletedMonth(value);
-}
-
-function normalizeCompletedMonth(value: string): string {
-  return clampPaddedNumber(value, 1, 12);
-}
-
-function normalizeYearInput(value: string): string {
-  if (value.length < 4) {
-    return value;
-  }
-
-  const currentYear = new Date().getFullYear();
-  const year = clampNumber(Number(value), minYear, currentYear);
-
-  return String(year).padStart(4, '0');
-}
-
-function clampPaddedNumber(value: string, min: number, max: number): string {
-  return String(clampNumber(Number(value), min, max)).padStart(2, '0');
-}
-
-function clampNumber(value: number, min: number, max: number): number {
-  if (!Number.isFinite(value)) {
-    return min;
-  }
-
-  return Math.min(Math.max(value, min), max);
 }
