@@ -33,7 +33,7 @@ export function ArcanaHeroSection() {
     <section className="relative isolate min-h-svh overflow-hidden border-b border-[#dccfb9] bg-[#f7f1e7] text-[#25283a]">
       <CorridorDepth />
 
-      <header className="fixed inset-x-0 top-0 z-50 border-b border-[#dccfb9]/70 bg-[#fbf6eb]/82 px-4 py-3 text-[#25283a] shadow-[0_10px_32px_rgba(151,113,54,0.10)] backdrop-blur-xl sm:px-6 lg:px-8">
+      <header className="relative z-50 border-b border-[#dccfb9]/70 bg-[#fbf6eb]/92 px-4 py-3 text-[#25283a] sm:px-6 lg:px-8">
         <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <span className="grid size-11 place-items-center rounded-full border border-[#c8ad7d] bg-white/72 text-[#b98b3f] shadow-[0_10px_28px_rgba(151,113,54,0.16)]">
@@ -71,7 +71,7 @@ export function ArcanaHeroSection() {
       <DecorativeWall exhibits={leftWall} side="left" />
       <DecorativeWall exhibits={rightWall} side="right" />
 
-      <div className="relative z-20 mx-auto flex min-h-svh w-full max-w-7xl flex-col items-center justify-center px-4 pb-10 pt-24 sm:px-6 lg:px-8">
+      <div className="relative z-20 mx-auto flex min-h-[calc(100svh-4.75rem)] w-full max-w-7xl flex-col items-center justify-center px-4 pb-10 pt-8 sm:px-6 sm:pt-10 lg:px-8">
         <motion.div
           className="mx-auto max-w-3xl text-center"
           initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 18 }}
@@ -97,7 +97,7 @@ export function ArcanaHeroSection() {
 
         <motion.div
           id="calculator"
-          className="relative mt-8 w-full max-w-3xl scroll-mt-28"
+          className="relative mt-8 w-full max-w-3xl scroll-mt-6"
           initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 24, scale: 0.98 }}
           animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 0.72, delay: 0.08, ease: arcanaEase }}
