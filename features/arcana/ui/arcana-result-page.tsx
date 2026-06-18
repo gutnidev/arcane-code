@@ -1033,7 +1033,7 @@ function MockPaymentDialog({
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
       <DialogContent
         showCloseButton={false}
-        className="arcana-panel-surface max-h-[calc(100dvh-1rem)] w-[calc(100vw-1.5rem)] overflow-y-auto border-border bg-popover p-4 shadow-[0_30px_90px_rgba(24,28,34,0.26)] sm:max-w-md sm:p-6"
+        className="arcana-panel-surface !fixed !z-[60] max-h-[calc(100dvh-1rem)] w-[calc(100vw-1.5rem)] !overflow-y-auto border-border bg-popover p-4 shadow-[0_30px_90px_rgba(24,28,34,0.26)] sm:max-w-md sm:p-6"
       >
         <DialogHeader>
           <DialogTitle className="text-2xl font-semibold leading-tight text-foreground">
