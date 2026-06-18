@@ -1,0 +1,40 @@
+<svg width="720" height="1080" viewBox="0 0 720 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="70%">
+      <stop offset="0%" stop-color="#3B1C64"/>
+      <stop offset="45%" stop-color="#120A2A"/>
+      <stop offset="100%" stop-color="#05030A"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="45%" r="35%">
+      <stop offset="0%" stop-color="#F6D37A" stop-opacity=".35"/>
+      <stop offset="100%" stop-color="#F6D37A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="720" y2="1080">
+      <stop stop-color="#FBE7A1"/>
+      <stop offset=".45" stop-color="#C89432"/>
+      <stop offset="1" stop-color="#F5D77A"/>
+    </linearGradient>
+    <filter id="softGlow">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="720" height="1080" rx="42" fill="url(#bg)"/>
+  <rect x="30" y="30" width="660" height="1020" rx="34" stroke="url(#gold)" stroke-width="4"/>
+  <rect x="58" y="58" width="604" height="964" rx="26" stroke="#F6D37A" stroke-opacity=".32" stroke-width="2"/>
+  <circle cx="360" cy="520" r="300" fill="url(#glow)"/>
+  <circle cx="360" cy="520" r="190" stroke="url(#gold)" stroke-width="3" opacity=".9"/>
+  <circle cx="360" cy="520" r="126" stroke="#F6D37A" stroke-width="2" opacity=".35"/>
+  <path d="M360 245 L423 470 L645 520 L423 570 L360 795 L297 570 L75 520 L297 470 Z" stroke="url(#gold)" stroke-width="3" opacity=".85"/>
+  <path d="M360 342 L395 492 L545 520 L395 548 L360 698 L325 548 L175 520 L325 492 Z" fill="#F6D37A" opacity=".12"/>
+  <circle cx="360" cy="520" r="44" fill="#F6D37A" opacity=".18" filter="url(#softGlow)"/>
+  <path d="M360 422a98 98 0 1 0 0 196a74 74 0 1 1 0-196Z" fill="#F8D982" opacity=".86"/>
+  <circle cx="360" cy="422" r="7" fill="#F8D982"/>
+  <circle cx="360" cy="618" r="7" fill="#F8D982"/>
+  <circle cx="262" cy="520" r="7" fill="#F8D982"/>
+  <circle cx="458" cy="520" r="7" fill="#F8D982"/>
+  <text x="360" y="918" text-anchor="middle" fill="#F8D982" opacity=".82" font-size="34" font-family="Georgia, serif" letter-spacing="9">Аркани</text>
+</svg>
