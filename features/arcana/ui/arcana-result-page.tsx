@@ -858,7 +858,8 @@ function FullResultCta({ arcan }: { arcan: MajorArcanConfig }) {
         Хочеш глибший персональний розбір?
       </h3>
       <p className="mt-2 text-sm leading-6 text-muted-foreground">
-        Можна перейти до особистого формату або зберегти цей Аркан як точку для саморефлексії.
+        Можна перейти до особистого формату або зберегти цей Аркан як символічну точку для
+        подальшого читання.
       </p>
       <div className="mt-5 grid gap-2 sm:grid-cols-2">
         <button
