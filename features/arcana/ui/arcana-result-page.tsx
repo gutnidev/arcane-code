@@ -11,11 +11,9 @@ import {
   CheckCircle2,
   Compass,
   Copy,
-  CreditCard,
   Layers3,
   LoaderCircle,
   LockKeyhole,
-  ReceiptText,
   Share2,
   Stamp,
 } from 'lucide-react';
@@ -275,10 +273,14 @@ export function ArcanaResultPage({ arcan, calculationId }: ArcanaResultPageProps
         initial="hidden"
         animate="visible"
       >
-        <div aria-hidden="true" className="arcana-hero-surface absolute inset-0 -z-20" />
+        <div aria-hidden="true" className="arcana-gallery-wall absolute inset-0 -z-20" />
         <div
           aria-hidden="true"
-          className="arcana-desk-edge absolute inset-x-0 bottom-0 -z-10 hidden h-32 lg:block"
+          className="arcana-gallery-rail absolute inset-x-0 top-20 -z-10 h-px"
+        />
+        <div
+          aria-hidden="true"
+          className="arcana-gallery-rail absolute inset-x-0 bottom-20 -z-10 hidden h-px lg:block"
         />
 
         <div className="mx-auto grid w-full max-w-6xl gap-7 py-4 lg:min-h-[calc(100svh-4rem)] lg:grid-cols-[minmax(0,0.88fr)_minmax(19rem,0.7fr)] lg:items-center lg:py-0">
@@ -286,23 +288,23 @@ export function ArcanaResultPage({ arcan, calculationId }: ArcanaResultPageProps
             <motion.div {...entry(0)}>
               <Link
                 href="/#calculator"
-                className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-border bg-card/86 px-3 text-sm font-medium text-foreground/80 transition hover:border-primary/65 hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                className="inline-flex min-h-11 items-center gap-2 rounded-sm border border-border bg-card/86 px-3 py-2.5 text-sm font-medium leading-6 text-foreground/80 transition hover:border-primary/65 hover:bg-[#fff8eb] hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               >
                 <ArrowLeft aria-hidden="true" className="size-4" />
-                Повернутися до столу розрахунку
+                Повернутися до розрахунку
               </Link>
             </motion.div>
 
             <motion.div
               {...entry(0.08)}
-              className="arcana-paper-note rounded-lg border border-border bg-card p-5 sm:p-6"
+              className="arcana-gallery-label rounded-sm border border-border bg-card py-5 pl-6 pr-5 sm:py-6 sm:pl-7 sm:pr-6"
             >
               <p className="inline-flex items-center gap-2 text-sm font-semibold text-primary">
                 <Stamp aria-hidden="true" className="size-4" />
-                Твій Аркан знайдено
+                Результат розраховано
               </p>
               <p className="mt-4 text-sm font-semibold uppercase tracking-[0.28em] text-foreground/65">
-                {hasStoredCalculation ? 'Розраховано щойно' : 'Персональний результат'}
+                {hasStoredCalculation ? 'Розраховано щойно' : 'Короткий результат'}
               </p>
               <h1 className="mt-3 text-4xl font-semibold leading-[1.05] text-foreground sm:text-5xl lg:text-6xl">
                 {arcan.roman} — {arcan.title}
@@ -316,7 +318,7 @@ export function ArcanaResultPage({ arcan, calculationId }: ArcanaResultPageProps
                 {keywords.map((keyword) => (
                   <span
                     key={keyword}
-                    className="rounded-md border border-primary/35 bg-card/90 px-3 py-1.5 text-sm font-medium text-foreground"
+                    className="rounded-sm border border-primary/35 bg-card/90 px-3 py-1.5 text-sm font-medium text-foreground"
                   >
                     {keyword}
                   </span>
@@ -326,24 +328,22 @@ export function ArcanaResultPage({ arcan, calculationId }: ArcanaResultPageProps
 
             <motion.div
               {...entry(0.18)}
-              className="hidden max-w-xl rounded-lg border border-primary/35 bg-card/82 p-4 shadow-[0_14px_30px_rgba(32,24,20,0.12)] lg:block"
+              className="hidden max-w-xl rounded-sm border border-primary/35 bg-card/82 p-4 shadow-[0_14px_30px_rgba(24,28,34,0.12)] lg:block"
             >
               <p className="text-sm font-semibold text-primary">
-                {isPaidResult ? 'Повний результат уже відкрито' : 'Відкрити повний розбір'}
+                {isPaidResult ? 'Повний розбір уже відкрито' : 'Відкрити повний розбір'}
               </p>
               <button
                 type="button"
                 onClick={openMockPayment}
-                className="arcana-primary-glow mt-3 flex min-h-14 w-full items-center justify-center rounded-lg bg-primary px-5 text-sm font-semibold text-primary-foreground transition hover:bg-accent hover:text-accent-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                className="arcana-primary-glow mt-3 flex min-h-14 w-full items-center justify-center rounded-sm bg-primary px-5 text-sm font-semibold text-primary-foreground transition hover:bg-secondary hover:text-secondary-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               >
-                {isPaidResult
-                  ? 'Перейти до повного результату'
-                  : 'Сплатити 210 грн і відкрити повний розбір'}
+                {isPaidResult ? 'Перейти до повного розбору' : 'Сплатити 210 грн і відкрити розбір'}
               </button>
               <p className="mt-3 text-sm leading-6 text-muted-foreground">
                 {isPaidResult
-                  ? 'Доступ до повного результату вже відкрито для цього браузера.'
-                  : 'Це демо-оплата. Після підтвердження повний розбір відкриється на цій сторінці.'}
+                  ? 'Доступ до повного розбору вже відкрито для цього браузера.'
+                  : 'Це тестова оплата без зовнішнього переказу. Після підтвердження повний розбір відкриється на цій сторінці.'}
               </p>
             </motion.div>
           </div>
@@ -352,7 +352,7 @@ export function ArcanaResultPage({ arcan, calculationId }: ArcanaResultPageProps
             {...cardEntry(0.14)}
             className="mx-auto w-full max-w-[16rem] xs:max-w-[17rem] sm:max-w-xs lg:max-w-sm"
           >
-            <DeskResultCard arcan={arcan} isCardRevealed={isCardRevealed} />
+            <ExhibitResultCard arcan={arcan} isCardRevealed={isCardRevealed} />
           </motion.div>
         </div>
       </motion.section>
@@ -384,15 +384,15 @@ export function ArcanaResultPage({ arcan, calculationId }: ArcanaResultPageProps
         </div>
       </section>
 
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-card/94 p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] shadow-[0_-12px_28px_rgba(32,24,20,0.12)] backdrop-blur lg:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-card/94 p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] shadow-[0_-12px_28px_rgba(24,28,34,0.12)] backdrop-blur lg:hidden">
         <button
           type="button"
           onClick={openMockPayment}
-          className="arcana-primary-glow flex min-h-14 w-full items-center justify-center rounded-lg bg-primary px-5 text-sm font-semibold text-primary-foreground transition hover:bg-accent hover:text-accent-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          className="arcana-primary-glow flex min-h-14 w-full items-center justify-center rounded-sm bg-primary px-5 text-sm font-semibold text-primary-foreground transition hover:bg-secondary hover:text-secondary-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         >
           {isPaidResult || isFullResultRevealed
-            ? 'Перейти до повного результату'
-            : 'Сплатити 210 грн'}
+            ? 'Перейти до повного розбору'
+            : 'Відкрити повний розбір за 210 грн'}
         </button>
       </div>
 
@@ -407,7 +407,7 @@ export function ArcanaResultPage({ arcan, calculationId }: ArcanaResultPageProps
   );
 }
 
-function DeskResultCard({
+function ExhibitResultCard({
   arcan,
   isCardRevealed,
 }: {
@@ -418,9 +418,17 @@ function DeskResultCard({
     <div className="relative pb-12">
       <div
         aria-hidden="true"
-        className="arcana-desk-edge absolute inset-x-[-1rem] bottom-0 h-28 rounded-lg"
+        className="arcana-spotlight absolute inset-x-[-4rem] top-[-3rem] -z-20 h-80"
       />
-      <div className="absolute -left-5 bottom-12 h-32 w-20 rotate-[-13deg] rounded-lg border border-border bg-card p-1 shadow-[0_16px_30px_rgba(32,24,20,0.22)]">
+      <div
+        aria-hidden="true"
+        className="arcana-gallery-rail absolute inset-x-[-2rem] top-10 -z-10 h-px"
+      />
+      <div
+        aria-hidden="true"
+        className="arcana-gallery-rail absolute inset-x-[-2rem] bottom-16 -z-10 h-px opacity-70"
+      />
+      <div className="absolute -left-5 bottom-12 h-32 w-20 rounded-sm border border-border bg-card p-1 shadow-[0_16px_30px_rgba(24,28,34,0.16)]">
         <Image
           src="/svg/card-back.svg"
           alt=""
@@ -428,10 +436,10 @@ function DeskResultCard({
           height={1080}
           aria-hidden="true"
           loading="eager"
-          className="size-full rounded-md object-cover"
+          className="size-full rounded-sm object-cover grayscale-[0.35]"
         />
       </div>
-      <div className="arcana-card-frame relative aspect-[620/1080] overflow-hidden rounded-lg border border-border bg-card p-2">
+      <div className="arcana-exhibit-frame relative aspect-[620/1080] overflow-hidden rounded-sm border border-border bg-card p-2">
         <Image
           src={arcan.image.src}
           alt={arcan.image.alt}
@@ -439,13 +447,13 @@ function DeskResultCard({
           height={1080}
           loading="eager"
           sizes="(min-width: 1024px) 24rem, (min-width: 640px) 20rem, 18.5rem"
-          className="size-full rounded-md object-cover"
+          className="size-full rounded-sm object-cover"
         />
         <AnimatePresence>
           {!isCardRevealed ? (
             <motion.div
               key="card-back"
-              className="absolute inset-2 overflow-hidden rounded-md bg-card"
+              className="absolute inset-2 overflow-hidden rounded-sm bg-card"
               initial={{ opacity: 1, x: 0, rotate: 0 }}
               exit={{ opacity: 0, x: 42, rotate: 4 }}
               transition={{ duration: 0.42, ease: 'easeOut' }}
@@ -457,11 +465,19 @@ function DeskResultCard({
                 height={1080}
                 aria-hidden="true"
                 loading="eager"
-                className="size-full object-cover"
+                className="size-full object-cover grayscale-[0.35]"
               />
             </motion.div>
           ) : null}
         </AnimatePresence>
+      </div>
+      <div className="arcana-gallery-label mx-auto mt-5 max-w-56 rounded-sm border border-border py-3 pl-5 pr-3 text-xs leading-5 text-muted-foreground">
+        <span className="block font-semibold uppercase tracking-[0.2em] text-primary">
+          Аркан {arcan.roman}
+        </span>
+        <span className="mt-1 block font-semibold text-foreground">
+          {arcan.roman} — {arcan.title}
+        </span>
       </div>
     </div>
   );
@@ -470,7 +486,7 @@ function DeskResultCard({
 function ArcanaResultEmptyState() {
   return (
     <main className="arcana-page-surface flex min-h-svh items-center px-4 py-12 text-foreground sm:px-6 lg:px-8">
-      <section className="arcana-panel-surface arcana-paper-note mx-auto w-full max-w-xl rounded-lg border border-border p-6 text-center">
+      <section className="arcana-gallery-label mx-auto w-full max-w-xl rounded-sm border border-border py-6 pl-7 pr-6 text-center">
         <p className="text-sm font-semibold text-primary">Результат не знайдено</p>
         <h1 className="mt-3 text-3xl font-semibold leading-tight text-foreground">
           Спочатку розрахуй свій Аркан
@@ -480,7 +496,7 @@ function ArcanaResultEmptyState() {
         </p>
         <Link
           href="/#calculator"
-          className="arcana-primary-glow mt-6 inline-flex min-h-12 items-center justify-center rounded-lg bg-primary px-5 text-sm font-semibold text-primary-foreground transition hover:bg-accent hover:text-accent-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          className="arcana-primary-glow mt-6 inline-flex min-h-12 items-center justify-center rounded-sm bg-primary px-5 text-sm font-semibold text-primary-foreground transition hover:bg-secondary hover:text-secondary-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         >
           Розрахувати Аркан
         </Link>
@@ -492,19 +508,19 @@ function ArcanaResultEmptyState() {
 function LockedFullResultPreview() {
   return (
     <div className="grid gap-6 lg:grid-cols-[0.92fr_0.8fr]">
-      <div className="arcana-panel-surface arcana-paper-note rounded-lg border border-border p-5 sm:p-6">
+      <div className="arcana-archive-panel rounded-sm border border-border py-5 pl-6 pr-5 sm:py-6 sm:pl-7 sm:pr-6">
         <div className="flex items-start gap-3">
-          <span className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-primary/35 bg-primary/10 text-primary">
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-sm border border-primary/35 bg-primary/10 text-primary">
             <LockKeyhole aria-hidden="true" className="size-4" />
           </span>
           <div className="space-y-2">
-            <p className="text-sm font-semibold text-primary">Повний розбір уже готовий</p>
+            <p className="text-sm font-semibold text-primary">Повний розбір готовий</p>
             <h2 className="text-2xl font-semibold leading-tight text-foreground sm:text-3xl">
-              На столі лежать закриті нотатки
+              Детальні блоки відкриваються після оплати
             </h2>
             <p className="text-sm leading-6 text-muted-foreground sm:text-base sm:leading-7">
-              Після демо-оплати відкриються повний опис Аркану, сильні сторони, виклики та формула
-              розрахунку.
+              Після тестової оплати відкриються повний опис Аркану, сильні сторони, виклики та
+              формула розрахунку.
             </p>
           </div>
         </div>
@@ -513,7 +529,7 @@ function LockedFullResultPreview() {
           {lockedPreviewItems.map((item, index) => (
             <div
               key={item}
-              className="relative max-h-36 overflow-y-auto rounded-lg border border-border bg-background/58 p-4 overscroll-contain [scrollbar-gutter:stable]"
+              className="relative max-h-36 overflow-y-auto rounded-sm border border-border bg-background/58 p-4 overscroll-contain [scrollbar-gutter:stable]"
             >
               <p className="relative text-sm font-semibold text-foreground">{item}</p>
               <div className="relative mt-3 space-y-2 blur-[3px]">
@@ -534,7 +550,7 @@ function LockedFullResultPreview() {
         {paymentPreviewItems.map((item) => (
           <article
             key={item.title}
-            className="arcana-panel-surface max-h-36 overflow-y-auto rounded-lg border border-border p-4 overscroll-contain [scrollbar-gutter:stable]"
+            className="arcana-panel-surface max-h-36 overflow-y-auto rounded-sm border border-border p-4 overscroll-contain [scrollbar-gutter:stable]"
           >
             <p className="text-base font-semibold text-foreground">{item.title}</p>
             <p className="mt-2 text-sm leading-6 text-muted-foreground">{item.description}</p>
@@ -627,17 +643,17 @@ function FullResult({
     >
       <motion.aside
         ref={floatingCardRef}
-        className="arcana-panel-surface arcana-paper-note rounded-lg border border-border p-4 sm:p-5 lg:self-start"
+        className="arcana-panel-surface rounded-sm border border-border p-4 sm:p-5 lg:self-start"
         data-arcana-floating-result-card=""
         style={{ y: shouldReduceMotion ? 0 : floatingCardY }}
       >
         <div className="flex items-center gap-2 text-sm font-semibold text-primary">
           <CheckCircle2 aria-hidden="true" className="size-4" />
-          Повний результат відкрито
+          Повний розбір відкрито
         </div>
 
         <div className="mt-4 grid gap-4 sm:grid-cols-[10rem_minmax(0,1fr)] lg:block">
-          <div className="arcana-card-frame relative mx-auto aspect-[620/1080] w-full max-w-[13rem] overflow-hidden rounded-lg border border-border bg-card p-1.5 sm:max-w-none lg:max-w-[15rem]">
+          <div className="arcana-exhibit-frame relative mx-auto aspect-[620/1080] w-full max-w-[13rem] overflow-hidden rounded-sm border border-border bg-card p-1.5 sm:max-w-none lg:max-w-[15rem]">
             <Image
               src={arcan.image.src}
               alt={arcan.image.alt}
@@ -645,7 +661,7 @@ function FullResult({
               height={1080}
               loading="eager"
               sizes="(min-width: 1024px) 15rem, (min-width: 640px) 10rem, 13rem"
-              className="size-full rounded-md object-cover"
+              className="size-full rounded-sm object-cover"
             />
           </div>
 
@@ -666,7 +682,7 @@ function FullResult({
               {keywords.map((keyword) => (
                 <span
                   key={keyword}
-                  className="rounded-md border border-primary/35 bg-card/90 px-3 py-1 text-xs font-semibold text-foreground"
+                  className="rounded-sm border border-primary/35 bg-card/90 px-3 py-1 text-xs font-semibold text-foreground"
                 >
                   {keyword}
                 </span>
@@ -677,19 +693,19 @@ function FullResult({
       </motion.aside>
 
       <div className="space-y-4">
-        <section className="arcana-panel-surface arcana-paper-note rounded-lg border border-border p-5 sm:p-6">
+        <section className="arcana-archive-panel rounded-sm border border-border py-5 pl-6 pr-5 sm:py-6 sm:pl-7 sm:pr-6">
           <div className="flex items-start gap-3">
-            <span className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-primary/35 bg-primary/10 text-primary">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-sm border border-primary/35 bg-primary/10 text-primary">
               <BookOpenText aria-hidden="true" className="size-4" />
             </span>
             <div className="space-y-2">
-              <p className="text-sm font-semibold text-primary">Персональний desk-report</p>
+              <p className="text-sm font-semibold text-primary">Повний розбір</p>
               <h2 className="text-2xl font-semibold leading-tight text-foreground sm:text-3xl">
                 {arcan.roman} — {arcan.title}
               </h2>
               <p className="text-sm leading-6 text-muted-foreground sm:text-base sm:leading-7">
-                Нотатки нижче можна відкривати по черзі, щоб читання залишалося спокійним і
-                керованим.
+                Блоки нижче можна відкривати по черзі, щоб читання залишалося спокійним і
+                структурованим.
               </p>
             </div>
           </div>
@@ -707,9 +723,9 @@ function FullResult({
 
 function CabalisticKeyCard({ arcan }: { arcan: MajorArcanConfig }) {
   return (
-    <section className="mt-6 rounded-lg border border-primary/35 bg-primary/10 p-4">
+    <section className="mt-6 rounded-sm border border-primary/35 bg-primary/10 p-4">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
-        <div className="flex size-14 shrink-0 items-center justify-center rounded-lg border border-primary/40 bg-background/55 text-3xl font-semibold text-primary">
+        <div className="flex size-14 shrink-0 items-center justify-center rounded-sm border border-primary/40 bg-background/55 text-3xl font-semibold text-primary">
           {arcan.cabalisticKey.letter}
         </div>
         <div className="min-w-0 space-y-3">
@@ -724,7 +740,7 @@ function CabalisticKeyCard({ arcan }: { arcan: MajorArcanConfig }) {
             {arcan.cabalisticKey.themes.map((theme) => (
               <span
                 key={theme}
-                className="rounded-md border border-border bg-background/58 px-3 py-1 text-xs font-semibold text-foreground"
+                className="rounded-sm border border-border bg-background/58 px-3 py-1 text-xs font-semibold text-foreground"
               >
                 {theme}
               </span>
@@ -743,7 +759,7 @@ function FullResultAccordion({ blocks }: { blocks: ArcanTextBlock[] }) {
         <AccordionItem
           key={block.id}
           value={block.id}
-          className="rounded-lg border border-border bg-background/50 px-4 data-[state=open]:border-primary/45 data-[state=open]:bg-card"
+          className="rounded-sm border border-border bg-background/50 px-4 data-[state=open]:border-primary/45 data-[state=open]:bg-card"
         >
           <AccordionTrigger className="min-h-14 py-3 text-base font-semibold text-foreground hover:text-primary hover:no-underline">
             {fullResultBlockLabels[block.id] ?? block.title}
@@ -788,7 +804,7 @@ function KeywordList({
       {items.map((item) => (
         <span
           key={item}
-          className="inline-flex min-h-8 items-center gap-1.5 rounded-md border border-primary/25 bg-card/70 px-3 text-xs font-semibold text-foreground data-[tone=shadow]:border-secondary/55 data-[tone=shadow]:bg-secondary/15"
+          className="inline-flex min-h-8 items-center gap-1.5 rounded-sm border border-primary/25 bg-card/70 px-3 text-xs font-semibold text-foreground data-[tone=shadow]:border-secondary/55 data-[tone=shadow]:bg-secondary/15"
           data-tone={tone}
         >
           {icon}
@@ -845,10 +861,10 @@ function FullResultCta({ arcan }: { arcan: MajorArcanConfig }) {
   }[shareActionState];
 
   return (
-    <section className="arcana-panel-surface rounded-lg border border-border p-5 sm:p-6">
+    <section className="arcana-panel-surface rounded-sm border border-border p-5 sm:p-6">
       <p className="text-sm font-semibold text-primary">Наступний крок</p>
       <h3 className="mt-2 text-2xl font-semibold leading-tight text-foreground">
-        Зберегти цей desk-report
+        Зберегти цей результат
       </h3>
       <p className="mt-2 text-sm leading-6 text-muted-foreground">
         Можна перейти до особистого формату або залишити цей Аркан як точку для саморефлексії.
@@ -856,13 +872,13 @@ function FullResultCta({ arcan }: { arcan: MajorArcanConfig }) {
       <div className="mt-5 grid gap-2 sm:grid-cols-2">
         <button
           type="button"
-          className="arcana-primary-glow flex min-h-12 items-center justify-center rounded-lg bg-primary px-5 text-sm font-semibold text-primary-foreground transition hover:bg-accent hover:text-accent-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          className="arcana-primary-glow flex min-h-12 items-center justify-center rounded-sm bg-primary px-5 text-sm font-semibold text-primary-foreground transition hover:bg-secondary hover:text-secondary-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         >
           Хочу особистий розклад
         </button>
         <button
           type="button"
-          className="flex min-h-12 items-center justify-center rounded-lg border border-border bg-card/70 px-5 text-sm font-semibold text-foreground transition hover:border-primary/55 hover:bg-card focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          className="flex min-h-12 items-center justify-center rounded-sm border border-border bg-card/70 px-5 text-sm font-semibold text-foreground transition hover:border-primary/55 hover:bg-card focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         >
           Приєднатися до Telegram
         </button>
@@ -877,7 +893,7 @@ function FullResultCta({ arcan }: { arcan: MajorArcanConfig }) {
           <button
             type="button"
             onClick={copyResult}
-            className="flex min-h-12 items-center justify-center gap-2 rounded-lg border border-border bg-card/70 px-5 text-sm font-semibold text-foreground transition hover:border-primary/55 hover:bg-card focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            className="flex min-h-12 items-center justify-center gap-2 rounded-sm border border-border bg-card/70 px-5 text-sm font-semibold text-foreground transition hover:border-primary/55 hover:bg-card focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
             {shareActionState === 'copied' ? (
               <CheckCircle2 aria-hidden="true" className="size-4" />
@@ -889,7 +905,7 @@ function FullResultCta({ arcan }: { arcan: MajorArcanConfig }) {
           <button
             type="button"
             onClick={shareResult}
-            className="flex min-h-12 items-center justify-center gap-2 rounded-lg border border-border bg-card/70 px-5 text-sm font-semibold text-foreground transition hover:border-primary/55 hover:bg-card focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            className="flex min-h-12 items-center justify-center gap-2 rounded-sm border border-border bg-card/70 px-5 text-sm font-semibold text-foreground transition hover:border-primary/55 hover:bg-card focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
             <Share2 aria-hidden="true" className="size-4" />
             Поділитися
@@ -917,9 +933,9 @@ function CalculationBreakdownCard({
 }) {
   if (!breakdown) {
     return (
-      <section className="arcana-panel-surface rounded-lg border border-border p-5 sm:p-6">
+      <section className="arcana-panel-surface rounded-sm border border-border p-5 sm:p-6">
         <div className="flex items-start gap-3">
-          <span className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-primary/35 bg-primary/10 text-primary">
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-sm border border-primary/35 bg-primary/10 text-primary">
             <Calculator aria-hidden="true" className="size-4" />
           </span>
           <div className="space-y-2">
@@ -942,13 +958,13 @@ function CalculationBreakdownCard({
     : ['Сума вже потрапляє в діапазон Старших Арканів.'];
 
   return (
-    <section className="arcana-panel-surface arcana-paper-note rounded-lg border border-border p-5 sm:p-6">
+    <section className="arcana-archive-panel rounded-sm border border-border py-5 pl-6 pr-5 sm:py-6 sm:pl-7 sm:pr-6">
       <div className="flex items-start gap-3">
-        <span className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-primary/35 bg-primary/10 text-primary">
+        <span className="flex size-10 shrink-0 items-center justify-center rounded-sm border border-primary/35 bg-primary/10 text-primary">
           <Calculator aria-hidden="true" className="size-4" />
         </span>
         <div className="min-w-0 space-y-2">
-          <p className="text-sm font-semibold text-primary">Формула на аркуші</p>
+          <p className="text-sm font-semibold text-primary">Формула розрахунку</p>
           <h3 className="text-2xl font-semibold leading-tight text-foreground">
             Як ми отримали твій Аркан
           </h3>
@@ -982,7 +998,7 @@ function FormulaRow({
 }) {
   return (
     <div
-      className="grid gap-2 rounded-lg border border-border bg-background/55 p-3 data-[result=true]:border-primary/45 data-[result=true]:bg-primary/10 sm:grid-cols-[8rem_minmax(0,1fr)] sm:items-center"
+      className="grid gap-2 rounded-sm border border-border bg-background/55 p-3 data-[result=true]:border-primary/45 data-[result=true]:bg-primary/10 sm:grid-cols-[8rem_minmax(0,1fr)] sm:items-center"
       data-result={isResult}
     >
       <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
@@ -1016,38 +1032,33 @@ function MockPaymentDialog({
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
       <DialogContent
         showCloseButton={false}
-        className="arcana-panel-surface max-h-[calc(100dvh-1rem)] w-[calc(100vw-1.5rem)] overflow-y-auto border-border bg-popover p-4 shadow-[0_30px_90px_rgba(32,24,20,0.28)] sm:max-w-md sm:p-6"
+        className="arcana-panel-surface max-h-[calc(100dvh-1rem)] w-[calc(100vw-1.5rem)] overflow-y-auto border-border bg-popover p-4 shadow-[0_30px_90px_rgba(24,28,34,0.26)] sm:max-w-md sm:p-6"
       >
         <DialogHeader>
           <DialogTitle className="text-2xl font-semibold leading-tight text-foreground">
-            {isReady ? 'Оплату підтверджено' : 'Квитанція повного розбору'}
+            {isReady ? 'Оплату підтверджено' : 'Оплата повного розбору'}
           </DialogTitle>
           <DialogDescription className="text-sm leading-6 text-muted-foreground">
-            Це демо-оплата без зовнішнього переказу. Після підтвердження результат відкриється на
-            цій сторінці.
+            Це тестова оплата без зовнішнього переказу. Після підтвердження повний розбір
+            відкриється на цій сторінці.
           </DialogDescription>
         </DialogHeader>
 
-        <div className="relative isolate min-w-0 overflow-hidden rounded-lg border border-primary/35 bg-card p-3 sm:p-4">
+        <div className="relative isolate min-w-0 overflow-hidden rounded-sm border border-primary/35 bg-card p-3 sm:p-4">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-3">
             <div className="min-w-0">
               <p className="text-sm font-semibold text-foreground">До сплати</p>
               <p className="text-2xl font-semibold text-primary">210 грн</p>
             </div>
-            <ReceiptText aria-hidden="true" className="size-9 shrink-0 text-primary" />
           </div>
 
-          <div className="mt-4 grid gap-3 rounded-lg border border-border bg-background/72 p-3">
-            <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
-              <CreditCard aria-hidden="true" className="size-4 shrink-0 text-primary" />
-              Платіжна картка
-            </div>
-            <FakePaymentField label="Номер картки" value="**** **** **** 4821" />
-            <div className="grid gap-2 xs:grid-cols-2">
-              <FakePaymentField label="Термін" value="** / **" />
-              <FakePaymentField label="CVV" value="***" />
-            </div>
-            <FakePaymentField label="Власник" value="Покупець" />
+          <div className="mt-4 grid gap-3 rounded-sm border border-border bg-background/72 p-3 text-sm leading-6 text-muted-foreground">
+            <p className="font-semibold text-foreground">Що входить у повний розбір:</p>
+            <ul className="grid gap-2">
+              <li>Повний опис Аркану без скорочення.</li>
+              <li>Сильні сторони, виклики та тіньові прояви.</li>
+              <li>Формула розрахунку за датою народження.</li>
+            </ul>
           </div>
 
           {isReady ? (
@@ -1062,7 +1073,7 @@ function MockPaymentDialog({
           type="button"
           onClick={isReady ? onReveal : onPay}
           disabled={isProcessing}
-          className="arcana-primary-glow flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-primary px-3 text-center text-sm font-semibold text-primary-foreground transition hover:bg-accent hover:text-accent-foreground disabled:cursor-wait disabled:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:px-5"
+          className="arcana-primary-glow flex min-h-12 w-full items-center justify-center gap-2 rounded-sm bg-primary px-3 text-center text-sm font-semibold text-primary-foreground transition hover:bg-secondary hover:text-secondary-foreground disabled:cursor-wait disabled:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:px-5"
         >
           {isProcessing ? (
             <>
@@ -1071,24 +1082,10 @@ function MockPaymentDialog({
             </>
           ) : null}
           {isIdle ? 'Оплатити 210 грн' : null}
-          {isReady ? 'Показати повний результат' : null}
+          {isReady ? 'Показати повний розбір' : null}
         </button>
       </DialogContent>
     </Dialog>
-  );
-}
-
-function FakePaymentField({ label, value }: { label: string; value: string }) {
-  return (
-    <label className="grid min-w-0 gap-1 text-xs font-medium text-muted-foreground">
-      {label}
-      <input
-        value={value}
-        readOnly
-        aria-label={label}
-        className="min-h-10 w-full min-w-0 rounded-lg border border-input bg-background/88 px-3 text-sm font-semibold text-foreground outline-none"
-      />
-    </label>
   );
 }
 
@@ -1113,19 +1110,19 @@ function RevealOverlay({
           aria-hidden="true"
         >
           <motion.div
-            className="arcana-paper-note rounded-lg border border-border bg-card p-4"
+            className="rounded-sm border border-border bg-card p-4"
             initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 22, rotate: -2 }}
             animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, y: 0, rotate: 0 }}
             exit={{ opacity: 0, scale: 0.98 }}
             transition={{ duration: 0.48, ease: arcanaEase }}
           >
-            <div className="arcana-card-frame relative aspect-[620/1080] w-36 overflow-hidden rounded-lg border border-border bg-card p-1.5 sm:w-44">
+            <div className="arcana-exhibit-frame relative aspect-[620/1080] w-36 overflow-hidden rounded-sm border border-border bg-card p-1.5 sm:w-44">
               <Image
                 src={arcan.image.src}
                 alt=""
                 width={620}
                 height={1080}
-                className="size-full rounded-md object-cover"
+                className="size-full rounded-sm object-cover"
               />
             </div>
           </motion.div>

@@ -5,6 +5,8 @@ import type { ClipboardEvent, KeyboardEvent } from 'react';
 import { useEffect, useId, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 
+import { cn } from '@/lib/utils';
+
 import {
   arcanaCalculationsStorageKey,
   arcanaLastCalculationStorageKey,
@@ -20,7 +22,7 @@ type DateSegment = 'day' | 'month' | 'year';
 type DateSegments = Record<DateSegment, string>;
 
 const exampleDate = '29.07.1996';
-const loadingStateText = 'Пишемо формулу на аркуші...';
+const loadingStateText = 'Розраховуємо твій Аркан...';
 const calculationDelayMs = 650;
 const resultRedirectDelayMs = 0;
 const emptySegments: DateSegments = {
@@ -42,7 +44,7 @@ const segmentMeta: Array<{
   { id: 'year', label: 'Рік', maxLength: 4, placeholder: '1996' },
 ];
 
-export function ArcanaCalculator() {
+export function ArcanaCalculator({ variant = 'default' }: { variant?: 'default' | 'corridor' }) {
   const router = useRouter();
   const helperId = useId();
   const errorId = useId();
@@ -58,9 +60,12 @@ export function ArcanaCalculator() {
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [lastCalculation, setLastCalculation] = useState<StoredMajorArcanCalculation | null>(null);
+  const isCorridorVariant = variant === 'corridor';
 
   useEffect(() => {
-    setLastCalculation(readLastCalculation());
+    if (!isCorridorVariant) {
+      setLastCalculation(readLastCalculation());
+    }
 
     return () => {
       if (loadingTimeoutRef.current) {
@@ -71,7 +76,7 @@ export function ArcanaCalculator() {
         window.clearTimeout(redirectTimeoutRef.current);
       }
     };
-  }, []);
+  }, [isCorridorVariant]);
 
   function handleSubmit(event: { preventDefault: () => void }) {
     event.preventDefault();
@@ -212,7 +217,14 @@ export function ArcanaCalculator() {
   const formulaDigits = formulaPreviewDate.replace(/\D/g, '').split('').filter(Boolean);
 
   return (
-    <div className="arcana-panel-surface arcana-paper-note relative rounded-lg border border-border p-5 sm:p-6">
+    <div
+      className={cn(
+        'relative border p-5 sm:p-6',
+        isCorridorVariant
+          ? 'rounded-[2rem] border-[#dec89b] bg-[#fff8eb]/82 text-[#25283a] shadow-[0_26px_70px_rgba(158,118,57,0.20),0_0_0_1px_rgba(255,255,255,0.72)_inset] backdrop-blur-xl sm:rounded-[3rem]'
+          : 'arcana-panel-surface rounded-sm',
+      )}
+    >
       {!lastCalculation ? (
         <form
           className="relative space-y-5"
@@ -221,26 +233,68 @@ export function ArcanaCalculator() {
           aria-busy={isLoading}
         >
           <div className="flex items-start gap-3">
-            <span className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-primary/35 bg-primary/10 text-primary">
+            <span
+              className={cn(
+                'flex size-10 shrink-0 items-center justify-center border border-primary/35 bg-primary/10 text-primary',
+                isCorridorVariant ? 'rounded-full' : 'rounded-sm',
+                isCorridorVariant && 'border-[#d2ad68] bg-[#fff3d8] text-[#b4893c]',
+              )}
+            >
               <PenLine aria-hidden="true" className="size-4" />
             </span>
             <div className="space-y-1">
-              <p className="text-sm font-semibold text-primary">Символічний ключ</p>
-              <p className="text-sm leading-6 text-muted-foreground">
-                Заповни три картки. Вони складуться у формат {exampleDate}.
+              <p
+                className={cn(
+                  'text-sm font-semibold text-primary',
+                  isCorridorVariant && 'text-[#a77a31]',
+                )}
+              >
+                {isCorridorVariant ? 'Дата народження' : 'Дата народження'}
+              </p>
+              <p
+                className={cn(
+                  'text-sm leading-6 text-muted-foreground',
+                  isCorridorVariant && 'text-[#6f6570]',
+                )}
+              >
+                {isCorridorVariant
+                  ? `Вкажи день, місяць і рік. Формат дати: ${exampleDate}.`
+                  : `Заповни три поля. Вони складуть дату у формат ${exampleDate}.`}
               </p>
             </div>
           </div>
 
           <fieldset className="space-y-3" aria-describedby={describedBy}>
-            <legend className="text-sm font-medium text-card-foreground">Дата народження</legend>
-            <div className="grid grid-cols-3 gap-2 sm:gap-3">
+            <legend
+              className={cn(
+                'text-sm font-medium text-card-foreground',
+                isCorridorVariant && 'text-[#4b4658]',
+              )}
+            >
+              Дата народження
+            </legend>
+            <div
+              className={cn(
+                'grid gap-2 sm:gap-3',
+                isCorridorVariant ? 'grid-cols-1 sm:grid-cols-3' : 'grid-cols-3',
+              )}
+            >
               {segmentMeta.map((segment) => (
                 <label
                   key={segment.id}
-                  className="group grid gap-2 rounded-lg border border-border bg-card/78 p-3 shadow-[0_10px_24px_rgba(32,24,20,0.08)] transition focus-within:-translate-y-0.5 focus-within:border-ring focus-within:shadow-[0_14px_28px_rgba(32,24,20,0.14)]"
+                  className={cn(
+                    'group grid gap-2 border border-border p-3 transition focus-within:-translate-y-0.5 focus-within:border-ring',
+                    isCorridorVariant
+                      ? 'grid-cols-[5.5rem_minmax(0,1fr)] items-center rounded-[1.25rem] border-[#d8be8b] bg-[#fffaf0]/88 px-4 py-3 shadow-[0_16px_32px_rgba(151,113,54,0.14)] focus-within:border-[#b4893c] sm:grid-cols-1 sm:rounded-full sm:px-5 sm:py-4'
+                      : 'arcana-accession-field rounded-sm focus-within:shadow-[0_14px_28px_rgba(24,28,34,0.12)]',
+                  )}
                 >
-                  <span className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+                  <span
+                    className={cn(
+                      'text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground',
+                      isCorridorVariant && 'text-left text-[#a77a31] sm:text-center',
+                    )}
+                  >
                     {segment.label}
                   </span>
                   <input
@@ -270,7 +324,12 @@ export function ArcanaCalculator() {
                     disabled={isLoading}
                     aria-invalid={Boolean(errorMessage)}
                     aria-errormessage={errorMessage ? errorId : undefined}
-                    className="min-h-14 w-full rounded-md border border-input bg-background/72 px-2 text-center text-2xl font-semibold tracking-[0.06em] text-foreground outline-none transition placeholder:text-muted-foreground/42 disabled:cursor-wait disabled:opacity-75 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:text-3xl"
+                    className={cn(
+                      'min-h-14 w-full border border-input px-2 text-center text-2xl font-semibold tracking-[0.06em] text-foreground outline-none transition placeholder:text-muted-foreground/42 disabled:cursor-wait disabled:opacity-75 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:text-3xl',
+                      isCorridorVariant
+                        ? 'min-w-0 rounded-[1rem] border-[#d3b474] bg-[#fffdf7] font-serif text-3xl text-[#25283a] shadow-[0_6px_16px_rgba(151,113,54,0.14)_inset] sm:rounded-full'
+                        : 'rounded-sm bg-background/72',
+                    )}
                   />
                 </label>
               ))}
@@ -280,9 +339,16 @@ export function ArcanaCalculator() {
             </p>
           </fieldset>
 
-          <div className="rounded-lg border border-border bg-background/58 p-4">
+          <div
+            className={cn(
+              'border border-border py-4 pl-5 pr-4',
+              isCorridorVariant
+                ? 'rounded-[1.5rem] border-[#d8be8b] bg-[#fffaf0]/76 text-[#4b4658] shadow-[0_16px_36px_rgba(151,113,54,0.12)]'
+                : 'arcana-gallery-label rounded-sm',
+            )}
+          >
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
-              Аркуш формули
+              Формула розрахунку
             </p>
             <p className="mt-2 break-words font-mono text-sm font-semibold text-foreground sm:text-base">
               {formulaDigits.length ? formulaDigits.join(' + ') : 'дата очікує на цифри'}
@@ -296,7 +362,7 @@ export function ArcanaCalculator() {
           {errorMessage ? (
             <p
               id={errorId}
-              className="flex gap-2 rounded-lg border border-destructive/45 bg-destructive/10 p-3 text-sm leading-6 text-destructive"
+              className="flex gap-2 rounded-sm border border-destructive/45 bg-destructive/10 p-3 text-sm leading-6 text-destructive"
             >
               <AlertCircle aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
               {errorMessage}
@@ -307,13 +373,20 @@ export function ArcanaCalculator() {
             type="submit"
             disabled={isLoading}
             aria-controls={resultId}
-            className="arcana-primary-glow flex min-h-14 w-full items-center justify-center gap-2 rounded-lg bg-primary px-5 text-sm font-semibold text-primary-foreground transition hover:bg-accent hover:text-accent-foreground disabled:cursor-wait disabled:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            className={cn(
+              'arcana-primary-glow flex min-h-14 w-full items-center justify-center gap-2 bg-primary px-5 text-sm font-semibold text-primary-foreground transition hover:bg-secondary hover:text-secondary-foreground disabled:cursor-wait disabled:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
+              isCorridorVariant ? 'rounded-full' : 'rounded-sm',
+              isCorridorVariant &&
+                'border border-[#c8a35c] bg-[#222944] text-[#f8ead0] shadow-[0_12px_28px_rgba(31,37,63,0.28)] hover:bg-[#303958] hover:text-[#fff6e6]',
+            )}
           >
             {isLoading ? (
               <>
                 <LoaderCircle aria-hidden="true" className="size-4 animate-spin" />
                 {loadingStateText}
               </>
+            ) : isCorridorVariant ? (
+              'Розрахувати Аркан'
             ) : (
               'Розрахувати Аркан'
             )}
@@ -332,9 +405,9 @@ export function ArcanaCalculator() {
             {loadingStateText}
           </p>
         ) : lastCalculation && lastArcan ? (
-          <div className="space-y-4 rounded-lg border border-primary/35 bg-primary/10 p-4">
+          <div className="space-y-4 border border-primary/35 bg-primary/10 p-4">
             <div className="space-y-1">
-              <p className="text-sm font-semibold text-primary">Останній розрахунок збережено</p>
+              <p className="text-sm font-semibold text-primary">Останній результат</p>
               <p className="text-sm leading-6 text-muted-foreground">
                 {lastCalculation.breakdown.input} {'->'} {lastArcan.roman} — {lastArcan.title}
               </p>
@@ -343,7 +416,7 @@ export function ArcanaCalculator() {
               <button
                 type="button"
                 onClick={goToLastResult}
-                className="arcana-primary-glow flex min-h-11 items-center justify-center gap-2 rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground transition hover:bg-accent hover:text-accent-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                className="arcana-primary-glow flex min-h-11 items-center justify-center gap-2 rounded-full bg-primary px-4 text-sm font-semibold text-primary-foreground transition hover:bg-secondary hover:text-secondary-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               >
                 Перейти до результату
                 <ArrowRight aria-hidden="true" className="size-4" />
@@ -351,10 +424,10 @@ export function ArcanaCalculator() {
               <button
                 type="button"
                 onClick={startNewCalculation}
-                className="flex min-h-11 items-center justify-center gap-2 rounded-lg border border-border bg-card/70 px-4 text-sm font-semibold text-foreground transition hover:border-primary/55 hover:bg-card focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                className="flex min-h-11 items-center justify-center gap-2 rounded-sm border border-border bg-card/70 px-4 text-sm font-semibold text-foreground transition hover:border-primary/55 hover:bg-card focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               >
                 <RotateCcw aria-hidden="true" className="size-4" />
-                Нова калькуляція
+                Новий запис
               </button>
             </div>
           </div>

@@ -1,7 +1,5 @@
 'use client';
 
-import Image from 'next/image';
-
 import { CircleHelp, Clock3, MessageCircle, Send, UserRound } from 'lucide-react';
 
 import {
@@ -14,44 +12,44 @@ import {
 const howItWorksItems = [
   {
     title: 'Введи дату народження',
-    description: 'Дата потрібна лише для символічного розрахунку Старшого Аркану.',
+    description: 'Дата використовується тільки для розрахунку Старшого Аркану за формулою.',
   },
   {
-    title: 'Ми складаємо всі цифри',
-    description: 'Наприклад, 29.07.1996 перетворюється на послідовність цифр.',
+    title: 'Система звіряє цифри',
+    description: 'Наприклад, 29.07.1996 перетворюється на послідовність цифр для розрахунку.',
   },
   {
-    title: 'Зменшуємо до 22 Арканів',
-    description: 'Якщо сума більша за 22, віднімаємо 22 до потрібного діапазону.',
+    title: 'Працюємо з 22 Арканами',
+    description: 'Якщо сума більша за 22, віднімаємо 22 до діапазону Старших Арканів.',
   },
   {
     title: 'Показуємо результат',
-    description: 'Спершу відкривається короткий результат, а повний розбір можна відкрити окремо.',
+    description: 'Спершу видно коротке тлумачення, а повний розбір відкривається окремо.',
   },
 ];
 
 const upsellItems = [
   {
     icon: UserRound,
-    title: 'Особистий розклад',
+    title: 'Приватний перегляд',
     description: 'Глибший символічний розбір ситуації без обіцянок точного прогнозу.',
     action: 'Хочу розклад',
   },
   {
     icon: Send,
-    title: 'Telegram-канал',
-    description: 'Короткі нотатки про Аркани, ритуали саморефлексії та нові матеріали.',
+    title: 'Канал Код Аркану',
+    description: 'Короткі нотатки про Аркани, практики саморефлексії та нові матеріали.',
     action: 'Приєднатися',
   },
   {
     icon: Clock3,
-    title: 'Консультація 30 хв',
+    title: 'Кураторська сесія 30 хв',
     description: 'Швидкий формат для одного питання або уточнення тем твого Аркану.',
     action: 'Записатися',
   },
   {
     icon: MessageCircle,
-    title: 'Консультація 60 хв',
+    title: 'Кураторська сесія 60 хв',
     description: 'Спокійний розбір ширшого контексту, сильних сторін і викликів.',
     action: 'Обрати формат',
   },
@@ -100,24 +98,20 @@ export function ArcanaLandingSupportSections() {
     <>
       <section
         id="how-it-works"
-        className="relative isolate overflow-hidden border-b border-border bg-background/80 px-4 py-10 sm:px-6 lg:px-8"
+        className="arcana-gallery-wall relative isolate overflow-hidden border-b border-border px-4 pb-10 pt-16 sm:px-6 sm:pt-18 lg:px-8"
       >
-        <Image
-          src="/svg/symbols/glyph-lines.svg"
-          alt=""
-          width={480}
-          height={480}
+        <div
           aria-hidden="true"
-          className="absolute -left-28 top-4 -z-10 size-72 opacity-10"
+          className="arcana-gallery-rail absolute inset-x-0 top-8 -z-10 h-px"
         />
         <div className="mx-auto w-full max-w-6xl space-y-6">
           <div className="max-w-2xl space-y-3">
-            <p className="text-sm font-semibold text-primary">Як це працює</p>
+            <p className="text-sm font-semibold text-primary">Маршрут відвідувача</p>
             <h2 className="text-3xl font-semibold leading-tight text-foreground">
-              Чотири кроки до символічного ключа
+              Чотири кроки до твого результату
             </h2>
             <p className="text-sm leading-6 text-muted-foreground">
-              Формула проста і прозора, щоб результат відчувався не випадковим, а зрозумілим.
+              Формула проста і прозора: ти бачиш логіку розрахунку, а не випадкову карту.
             </p>
           </div>
 
@@ -125,7 +119,7 @@ export function ArcanaLandingSupportSections() {
             {howItWorksItems.map((item, index) => (
               <li
                 key={item.title}
-                className="arcana-panel-surface rounded-lg border border-border p-4"
+                className="arcana-gallery-label rounded-sm border border-border py-4 pl-5 pr-4"
               >
                 <span className="text-sm font-semibold text-primary">
                   {String(index + 1).padStart(2, '0')}
@@ -142,12 +136,13 @@ export function ArcanaLandingSupportSections() {
         <div className="mx-auto grid w-full max-w-6xl gap-8">
           <section className="space-y-4">
             <div className="max-w-2xl space-y-2">
-              <p className="text-sm font-semibold text-primary">Наступні формати</p>
+              <p className="text-sm font-semibold text-primary">Приватні формати</p>
               <h2 className="text-3xl font-semibold leading-tight text-foreground">
-                Якщо хочеться глибше
+                Якщо хочеться відкрити більше
               </h2>
               <p className="text-sm leading-6 text-muted-foreground">
-                Обери формат, якщо хочеться продовжити роботу з темами свого Аркану глибше.
+                Обери формат, якщо хочеться продовжити роботу з темами свого Аркану в ширшому
+                розборі.
               </p>
             </div>
 
@@ -158,10 +153,10 @@ export function ArcanaLandingSupportSections() {
                 return (
                   <article
                     key={item.title}
-                    className="arcana-panel-surface flex flex-col rounded-lg border border-border p-4"
+                    className="arcana-panel-surface flex flex-col rounded-sm border border-border p-4"
                   >
                     <div className="flex items-start gap-3">
-                      <span className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-primary/35 bg-primary/10 text-primary">
+                      <span className="flex size-10 shrink-0 items-center justify-center rounded-sm border border-primary/35 bg-primary/10 text-primary">
                         <Icon aria-hidden="true" className="size-4" />
                       </span>
                       <div className="min-w-0">
@@ -174,7 +169,7 @@ export function ArcanaLandingSupportSections() {
                     <div className="mt-auto pt-5">
                       <button
                         type="button"
-                        className="flex min-h-12 w-full items-center justify-center rounded-lg border border-border bg-background/45 px-4 text-sm font-semibold text-foreground transition hover:border-primary/55 hover:bg-secondary/65 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                        className="flex min-h-12 w-full items-center justify-center rounded-sm border border-border bg-background/45 px-4 text-sm font-semibold text-foreground transition hover:border-primary/55 hover:bg-secondary/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                       >
                         {item.action}
                       </button>
@@ -186,9 +181,9 @@ export function ArcanaLandingSupportSections() {
           </section>
 
           <div className="grid gap-6 lg:grid-cols-[1fr_0.64fr] lg:items-start">
-            <section className="arcana-panel-surface rounded-lg border border-border p-5 sm:p-6">
+            <section className="arcana-panel-surface rounded-sm border border-border p-5 sm:p-6">
               <div className="flex items-start gap-3">
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-primary/35 bg-primary/10 text-primary">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-sm border border-primary/35 bg-primary/10 text-primary">
                   <CircleHelp aria-hidden="true" className="size-4" />
                 </span>
                 <div className="space-y-2">
@@ -204,7 +199,7 @@ export function ArcanaLandingSupportSections() {
                   <AccordionItem
                     key={item.question}
                     value={item.question}
-                    className="rounded-lg border border-border bg-background/50 px-4 data-[state=open]:border-primary/45 data-[state=open]:bg-primary/10"
+                    className="rounded-sm border border-border bg-background/50 px-4 data-[state=open]:border-primary/45 data-[state=open]:bg-primary/10"
                   >
                     <AccordionTrigger className="min-h-14 py-3 text-base font-semibold text-foreground hover:text-primary hover:no-underline">
                       {item.question}
@@ -217,7 +212,7 @@ export function ArcanaLandingSupportSections() {
               </Accordion>
             </section>
 
-            <aside className="arcana-panel-surface rounded-lg border border-border p-5 sm:p-6">
+            <aside className="arcana-gallery-label rounded-sm border border-border py-5 pl-6 pr-5 sm:py-6 sm:pl-7 sm:pr-6">
               <p className="text-sm font-semibold text-primary">Важливо</p>
               <h2 className="mt-2 text-2xl font-semibold leading-tight text-foreground">
                 Без категоричних обіцянок
