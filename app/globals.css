@@ -149,9 +149,20 @@
   .arcana-page-surface {
     background:
       radial-gradient(circle at 50% -8%, color-mix(in oklch, white 80%, transparent), transparent 34rem),
+      linear-gradient(112deg, transparent 0 47.8%, color-mix(in oklch, var(--secondary) 18%, transparent) 48% 48.18%, transparent 48.42%),
+      linear-gradient(68deg, transparent 0 51.6%, color-mix(in oklch, var(--secondary) 14%, transparent) 51.76% 51.92%, transparent 52.2%),
+      linear-gradient(90deg, transparent 0 7rem, color-mix(in oklch, var(--secondary) 12%, transparent) 7rem 7.06rem, transparent 7.06rem),
       radial-gradient(circle at 0% 24%, color-mix(in oklch, var(--secondary) 18%, transparent), transparent 28rem),
       radial-gradient(circle at 100% 34%, color-mix(in oklch, var(--accent) 12%, transparent), transparent 28rem),
       var(--background);
+    background-size:
+      auto,
+      64rem 42rem,
+      58rem 38rem,
+      14rem 100%,
+      auto,
+      auto,
+      auto;
   }
 
   .arcana-hero-surface {
@@ -163,28 +174,56 @@
 
   .arcana-section-surface {
     background:
+      radial-gradient(circle at 50% 0%, color-mix(in oklch, white 58%, transparent), transparent 24rem),
+      linear-gradient(112deg, transparent 0 49.7%, color-mix(in oklch, var(--secondary) 16%, transparent) 50%, transparent 50.25%),
+      linear-gradient(68deg, transparent 0 49.7%, color-mix(in oklch, var(--secondary) 12%, transparent) 50%, transparent 50.25%),
+      linear-gradient(90deg, transparent 0 5rem, color-mix(in oklch, var(--foreground) 4%, transparent) 5rem 5.04rem, transparent 5.04rem),
       linear-gradient(
         180deg,
         color-mix(in oklch, var(--muted) 54%, var(--background)) 0%,
         color-mix(in oklch, var(--card) 84%, var(--background)) 100%
       );
+    background-size:
+      auto,
+      42rem 28rem,
+      38rem 28rem,
+      10rem 100%,
+      auto;
   }
 
   .arcana-panel-surface {
+    position: relative;
+    overflow: hidden;
     background:
+      linear-gradient(120deg, transparent 0 47%, color-mix(in oklch, var(--secondary) 10%, transparent) 47.25% 47.55%, transparent 47.8%),
+      linear-gradient(90deg, transparent 0 3.8rem, color-mix(in oklch, var(--foreground) 3%, transparent) 3.8rem 3.86rem, transparent 3.86rem),
       linear-gradient(
         145deg,
         color-mix(in oklch, var(--card) 96%, white) 0%,
         color-mix(in oklch, var(--card) 90%, var(--muted)) 64%,
         color-mix(in oklch, var(--muted) 42%, var(--card)) 100%
       );
+    background-size:
+      32rem 22rem,
+      7.6rem 100%,
+      auto;
   }
 
   .arcana-gallery-wall {
     background:
       radial-gradient(circle at 50% 0%, color-mix(in oklch, white 70%, transparent), transparent 24rem),
+      linear-gradient(112deg, transparent 0 44%, color-mix(in oklch, white 42%, transparent) 44.1% 44.32%, transparent 44.6%),
+      linear-gradient(68deg, transparent 0 55%, color-mix(in oklch, var(--secondary) 18%, transparent) 55.1% 55.28%, transparent 55.55%),
+      linear-gradient(90deg, transparent 0 6.5rem, color-mix(in oklch, var(--foreground) 4%, transparent) 6.5rem 6.56rem, transparent 6.56rem),
       linear-gradient(90deg, color-mix(in oklch, var(--secondary) 18%, transparent), transparent 22%, transparent 78%, color-mix(in oklch, var(--secondary) 18%, transparent)),
       var(--background);
+    background-size:
+      auto,
+      46rem 28rem,
+      42rem 28rem,
+      13rem 100%,
+      auto,
+      auto;
   }
 
   .arcana-card-frame {
@@ -218,6 +257,21 @@
     box-shadow:
       0 12px 28px color-mix(in oklch, var(--foreground) 10%, transparent),
       0 1px 0 white inset;
+  }
+
+  .arcana-gallery-label::after {
+    position: absolute;
+    right: 0.7rem;
+    bottom: 0.7rem;
+    width: 3.6rem;
+    height: 2.2rem;
+    border-right: 1px solid color-mix(in oklch, var(--secondary) 36%, transparent);
+    border-bottom: 1px solid color-mix(in oklch, var(--secondary) 30%, transparent);
+    background:
+      linear-gradient(135deg, transparent 0 48%, color-mix(in oklch, var(--secondary) 28%, transparent) 49% 50%, transparent 51%);
+    content: "";
+    opacity: 0.72;
+    pointer-events: none;
   }
 
   .arcana-gallery-label::before {
@@ -254,9 +308,18 @@
   }
 
   .arcana-archive-panel {
+    position: relative;
+    overflow: hidden;
     background:
       linear-gradient(90deg, color-mix(in oklch, var(--primary) 100%, transparent) 0 0.32rem, transparent 0.32rem),
+      linear-gradient(112deg, transparent 0 47%, color-mix(in oklch, var(--secondary) 12%, transparent) 47.25% 47.45%, transparent 47.72%),
+      linear-gradient(68deg, transparent 0 55%, color-mix(in oklch, var(--secondary) 10%, transparent) 55.18% 55.36%, transparent 55.62%),
       linear-gradient(145deg, color-mix(in oklch, var(--card) 96%, white), color-mix(in oklch, var(--muted) 68%, var(--card)));
+    background-size:
+      auto,
+      36rem 24rem,
+      34rem 24rem,
+      auto;
     box-shadow:
       0 16px 34px color-mix(in oklch, var(--foreground) 10%, transparent),
       0 1px 0 white inset;

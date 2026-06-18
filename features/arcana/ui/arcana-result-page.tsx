@@ -377,7 +377,7 @@ export function ArcanaResultPage({ arcan, calculationId }: ArcanaResultPageProps
         )}
       </section>
 
-      <section className="border-t border-border bg-card/70 px-4 py-7 sm:px-6 lg:px-8">
+      <section className="arcana-section-surface border-t border-border px-4 py-7 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-6xl text-sm leading-6 text-muted-foreground">
           Цей продукт створений для розваги, саморефлексії та особистого інтересу. Він не є
           психологічною, медичною, фінансовою або юридичною консультацією.
