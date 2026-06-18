@@ -510,7 +510,7 @@ function LockedFullResultPreview() {
           {lockedPreviewItems.map((item, index) => (
             <div
               key={item}
-              className="relative max-h-36 overflow-y-auto rounded-lg border border-border bg-background/58 p-4 overscroll-contain [scrollbar-gutter:stable]"
+              className="relative rounded-lg border border-border bg-background/58 p-4"
             >
               <div className="absolute inset-0 bg-gradient-to-r from-transparent via-primary/10 to-transparent opacity-50 blur-xl" />
               <p className="relative text-sm font-semibold text-foreground">{item}</p>
@@ -532,7 +532,7 @@ function LockedFullResultPreview() {
         {paymentPreviewItems.map((item) => (
           <article
             key={item.title}
-            className="arcana-panel-surface max-h-36 overflow-y-auto rounded-lg border border-border p-4 overscroll-contain [scrollbar-gutter:stable]"
+            className="arcana-panel-surface rounded-lg border border-border p-4"
           >
             <p className="text-base font-semibold text-foreground">{item.title}</p>
             <p className="mt-2 text-sm leading-6 text-muted-foreground">{item.description}</p>
@@ -747,7 +747,7 @@ function FullResultAccordion({ blocks }: { blocks: ArcanTextBlock[] }) {
           <AccordionTrigger className="min-h-14 py-3 text-base font-semibold text-foreground hover:text-primary hover:no-underline">
             {fullResultBlockLabels[block.id] ?? block.title}
           </AccordionTrigger>
-          <AccordionContent className="max-h-[42svh] overflow-y-auto overscroll-contain pb-4 pr-2 text-sm leading-6 text-muted-foreground [scrollbar-gutter:stable] sm:max-h-80 lg:max-h-96">
+          <AccordionContent className="pb-4 pr-2 text-sm leading-6 text-muted-foreground">
             <div className="space-y-4">
               {block.paragraphs.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
