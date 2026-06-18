@@ -683,7 +683,7 @@ function FullResult({
               <BookOpenText aria-hidden="true" className="size-4" />
             </span>
             <div className="space-y-2">
-              <p className="text-sm font-semibold text-primary">Персональний desk-report</p>
+              <p className="text-sm font-semibold text-primary">Персональний розбір</p>
               <h2 className="text-2xl font-semibold leading-tight text-foreground sm:text-3xl">
                 {arcan.roman} — {arcan.title}
               </h2>
@@ -848,10 +848,11 @@ function FullResultCta({ arcan }: { arcan: MajorArcanConfig }) {
     <section className="arcana-panel-surface rounded-lg border border-border p-5 sm:p-6">
       <p className="text-sm font-semibold text-primary">Наступний крок</p>
       <h3 className="mt-2 text-2xl font-semibold leading-tight text-foreground">
-        Зберегти цей desk-report
+        Зберегти цей результат
       </h3>
       <p className="mt-2 text-sm leading-6 text-muted-foreground">
-        Можна перейти до особистого формату або залишити цей Аркан як точку для саморефлексії.
+        Можна перейти до особистого формату або зберегти цей Аркан як символічну точку для
+        подальшого читання.
       </p>
       <div className="mt-5 grid gap-2 sm:grid-cols-2">
         <button
