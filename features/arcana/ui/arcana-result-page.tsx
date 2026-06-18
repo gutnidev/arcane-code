@@ -529,7 +529,7 @@ function LockedFullResultPreview() {
           {lockedPreviewItems.map((item, index) => (
             <div
               key={item}
-              className="relative max-h-36 overflow-y-auto rounded-sm border border-border bg-background/58 p-4 overscroll-contain [scrollbar-gutter:stable]"
+              className="relative rounded-sm border border-border bg-background/58 p-4"
             >
               <p className="relative text-sm font-semibold text-foreground">{item}</p>
               <div className="relative mt-3 space-y-2 blur-[3px]">
@@ -550,7 +550,7 @@ function LockedFullResultPreview() {
         {paymentPreviewItems.map((item) => (
           <article
             key={item.title}
-            className="arcana-panel-surface max-h-36 overflow-y-auto rounded-sm border border-border p-4 overscroll-contain [scrollbar-gutter:stable]"
+            className="arcana-panel-surface rounded-sm border border-border p-4"
           >
             <p className="text-base font-semibold text-foreground">{item.title}</p>
             <p className="mt-2 text-sm leading-6 text-muted-foreground">{item.description}</p>
@@ -764,7 +764,7 @@ function FullResultAccordion({ blocks }: { blocks: ArcanTextBlock[] }) {
           <AccordionTrigger className="min-h-14 py-3 text-base font-semibold text-foreground hover:text-primary hover:no-underline">
             {fullResultBlockLabels[block.id] ?? block.title}
           </AccordionTrigger>
-          <AccordionContent className="max-h-[42svh] overflow-y-auto overscroll-contain pb-4 pr-2 text-sm leading-6 text-muted-foreground [scrollbar-gutter:stable] sm:max-h-80 lg:max-h-96">
+          <AccordionContent className="pb-4 pr-2 text-sm leading-6 text-muted-foreground">
             <div className="space-y-4">
               {block.paragraphs.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
@@ -1033,7 +1033,7 @@ function MockPaymentDialog({
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
       <DialogContent
         showCloseButton={false}
-        className="arcana-panel-surface max-h-[calc(100dvh-1rem)] w-[calc(100vw-1.5rem)] overflow-y-auto border-border bg-popover p-4 shadow-[0_30px_90px_rgba(24,28,34,0.26)] sm:max-w-md sm:p-6"
+        className="arcana-panel-surface !fixed !z-[60] max-h-[calc(100dvh-1rem)] w-[calc(100vw-1.5rem)] !overflow-y-auto border-border bg-popover p-4 shadow-[0_30px_90px_rgba(24,28,34,0.26)] sm:max-w-md sm:p-6"
       >
         <DialogHeader>
           <DialogTitle className="text-2xl font-semibold leading-tight text-foreground">
